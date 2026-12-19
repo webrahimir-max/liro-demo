@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لیرو شوز | ثبت سفارش</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--red:#b5121b;--red-d:#8f0d14;--ink:#151515;--mute:#6f6f6f;--line:#ececec;--bg:#f7f6f4;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;max-width:520px;margin:0 auto;min-height:100vh}
+button,input,textarea{font-family:inherit}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:12.5px;padding:7px 12px;letter-spacing:.2px}
+.demo b{color:#ffd2d4;font-weight:700}
+header{background:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header img{width:52px;height:52px;border-radius:50%;border:2px solid var(--red);object-fit:cover}
+header h1{font-size:20px;font-weight:800;line-height:1.3}
+header p{font-size:12.5px;color:var(--mute)}
+.hero{padding:22px 18px 6px}
+.hero h2{font-size:21px;font-weight:800;line-height:1.55}
+.hero h2 span{color:var(--red)}
+.steps{display:flex;gap:8px;margin-top:14px}
+.steps div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:700}
+.steps i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:13px}
+.chips{display:flex;gap:8px;padding:18px 18px 4px;overflow-x:auto}
+.chip{border:1px solid #d9d9d9;background:#fff;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{padding:12px 14px 8px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.05);border:1px solid var(--line)}
+.ph{position:relative;aspect-ratio:1/1;background:#eee;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+.body{padding:14px 16px 16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.name{font-size:17.5px;font-weight:800;line-height:1.45}
+.price{font-size:16px;font-weight:800;color:var(--red);white-space:nowrap}
+.price.dm{font-size:13.5px;color:var(--mute);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:2px}
+.lbl{font-size:13px;font-weight:700;margin:12px 0 7px}
+.sizes,.colors{display:flex;flex-wrap:wrap;gap:7px}
+.sz{min-width:44px;height:40px;border:1.5px solid #dcdcdc;border-radius:11px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.sz.on{border-color:var(--red);background:var(--red);color:#fff}
+.cl{border:1.5px solid #dcdcdc;border-radius:11px;background:#fff;font-size:13.5px;font-weight:700;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.cl.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.buy{margin-top:15px;width:100%;height:50px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.buy:active{background:var(--red-d)}
+.warn{color:var(--red);font-size:12.5px;font-weight:700;margin-top:7px;display:none}
+.info{margin:10px 14px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:13.5px;color:#333}
+.info p{margin:3px 0}
+footer{text-align:center;font-size:11.5px;color:#9a9a9a;padding:20px 0 28px}
+footer a{color:#9a9a9a;text-decoration:none}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:10px 18px 22px;max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:42px;height:5px;background:#ddd;border-radius:9px;margin:0 auto 12px}
+.sum{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:9px}
+.sum img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.sum b{display:block;font-size:15px;line-height:1.5}
+.sum span{display:block;font-size:13px;color:var(--mute)}
+.sum .sp{color:var(--red);font-weight:700}
+.sheet h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.f{margin-top:11px}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.f input,.f textarea{width:100%;border:1.5px solid #dedede;border-radius:12px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink);outline:none}
+.f input:focus,.f textarea:focus{border-color:var(--red)}
+.f textarea{min-height:74px;resize:none}
+.x{background:none;border:0;color:var(--mute);font-size:14px;width:100%;margin-top:8px;padding:8px;cursor:pointer}
+.ok{text-align:center;padding:16px 4px 6px}
+.ok .ic{width:68px;height:68px;border-radius:50%;background:#e9f7ee;color:#1f9d55;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ok h3{font-size:19px;margin-bottom:6px}
+.ok p{font-size:14.5px;color:#444}
+.ok small{display:block;color:var(--mute);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="demo">نمونه طراحی‌شده برای <b>لیرو شوز</b></div>
+<header>
+  <img src="logo.jpg" alt="لوگوی لیرو">
+  <div>
+    <h1>لیرو شوز</h1>
+    <p>کتونی مردانه و زنانه | ارسال به سراسر کشور</p>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>مدلت رو ببین، سایزت رو بزن،<br><span>سفارشت همین‌جا ثبت می‌شه.</span></h2>
+  <div class="steps">
+    <div><i>۱</i>انتخاب مدل</div>
+    <div><i>۲</i>انتخاب سایز</div>
+    <div><i>۳</i>ثبت سفارش</div>
+  </div>
+</section>
+
+<nav class="chips" id="chips">
+  <button class="chip on" data-f="all">همه</button>
+  <button class="chip" data-f="m">مردونه</button>
+  <button class="chip" data-f="w">دخترونه</button>
+</nav>
+
+<main class="list" id="list"></main>
+
+<section class="info">
+  <p>📍 فروش حضوری: مشهد، گلبهار، نبش پرند ۳، جنب داروخانه</p>
+  <p>📍 چناران، بین طالقانی ۶ و ۸</p>
+</section>
+
+<footer><a href="https://webrahim.ir">طراحی: webrahim.ir</a></footer>
+
+<div class="ov" id="ov">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const P=[
+ {id:'361',img:'361.jpg',pos:'50% 62%',name:'کتونی ۳۶۱ مردونه',tag:'موجود شد',note:'تولید داخل، متریال درجه ۱، در ۳ رنگ',price:'۴۷۸۰ تومان',sizes:[41,42,43,44],colors:[],g:'m'},
+ {id:'nike',img:'nike.jpg',pos:'50% 45%',name:'نایک وی فایوست',tag:'دخترونه و پسرونه',note:'',price:'۴۸۸۰',sizes:[37,38,39,40,41,42,43,44],colors:[],g:'mw'},
+ {id:'tami',img:'vanstami.jpg',pos:'50% 50%',name:'ونس تامی مردانه',tag:'',note:'',price:'۳۳۸۰ تومان',sizes:[41,42,43,44],colors:['مشکی','سفید سرمه‌ای'],g:'m'},
+ {id:'boot',img:'boot.jpg',pos:'50% 50%',name:'نیم‌بوت برشکابندی مردانه',tag:'',note:'زیره یخ‌شکن و سبک، زیپ کناری',price:'۳۹۸۰ تومان',sizes:[40,41,42,43,44],colors:[],g:'m'},
+ {id:'vansh',img:'vansh.jpg',pos:'50% 55%',name:'ونس H دخترونه',tag:'جدید رسیده',note:'',price:'',sizes:[37,38,39,40,41],colors:['سفید سرمه‌ای','کرم قهوه‌ای','تمام مشکی'],g:'w'},
+ {id:'eco',img:'eco.jpg',pos:'50% 60%',name:'کتونی طبی اکو مردانه',tag:'شارژ شد',note:'',price:'',sizes:[42,43,44,45],colors:[],g:'m'}
+];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const sel={};
+function render(f){
+  const L=document.getElementById('list');L.innerHTML='';
+  P.filter(p=>f==='all'||p.g.includes(f)).forEach(p=>{
+    sel[p.id]=sel[p.id]||{};
+    const c=document.createElement('article');c.className='card';
+    c.innerHTML=`<div class="ph"><img src="${p.img}" style="object-position:${p.pos}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div>
+    <div class="body"><div class="row"><div class="name">${p.name}</div>${p.price?`<div class="price">${p.price}</div>`:`<div class="price dm">قیمت در دایرکت</div>`}</div>
+    ${p.note?`<div class="note">${p.note}</div>`:''}
+    ${p.colors.length?`<div class="lbl">رنگ</div><div class="colors">${p.colors.map(x=>`<button class="cl${sel[p.id].c===x?' on':''}" data-c="${x}">${x}</button>`).join('')}</div>`:''}
+    <div class="lbl">سایز</div><div class="sizes">${p.sizes.map(s=>`<button class="sz${sel[p.id].s===s?' on':''}" data-s="${s}">${fa(s)}</button>`).join('')}</div>
+    <div class="warn">${p.colors.length?'رنگ و سایزت رو انتخاب کن':'اول سایزت رو انتخاب کن'}</div>
+    <button class="buy">ثبت سفارش</button></div>`;
+    c.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{sel[p.id].s=+b.dataset.s;c.querySelectorAll('.sz').forEach(x=>x.classList.toggle('on',x===b));c.querySelector('.warn').style.display='none'});
+    c.querySelectorAll('.cl').forEach(b=>b.onclick=()=>{sel[p.id].c=b.dataset.c;c.querySelectorAll('.cl').forEach(x=>x.classList.toggle('on',x===b));c.querySelector('.warn').style.display='none'});
+    c.querySelector('.buy').onclick=()=>{const s=sel[p.id];if(!s.s||(p.colors.length&&!s.c)){c.querySelector('.warn').style.display='block';return}openForm(p)};
+    L.appendChild(c);
+  });
+}
+const ov=document.getElementById('ov'),sh=document.getElementById('sheet');
+function openForm(p){
+  const s=sel[p.id];
+  sh.innerHTML=`<div class="grab"></div><h3>ثبت سفارش</h3>
+  <div class="sum"><img src="${p.img}" style="object-position:${p.pos}" alt=""><div><b>${p.name}</b><span>سایز ${fa(s.s)}${s.c?'، رنگ '+s.c:''}</span><span class="sp">${p.price||'قیمت در دایرکت'}</span></div></div>
+  <form id="fm">
+   <div class="f"><label>نام و نام خانوادگی</label><input required name="n" autocomplete="name"></div>
+   <div class="f"><label>شماره موبایل</label><input required name="t" type="tel" inputmode="tel" dir="ltr" placeholder="09xx xxx xxxx" style="text-align:right"></div>
+   <div class="f"><label>شهر</label><input required name="c"></div>
+   <div class="f"><label>آدرس</label><textarea required name="a"></textarea></div>
+   <button class="buy" type="submit">ثبت نهایی سفارش</button>
+  </form><button class="x" onclick="closeS()">انصراف</button>`;
+  ov.classList.add('open');document.body.style.overflow='hidden';
+  document.getElementById('fm').onsubmit=e=>{e.preventDefault();
+    sh.innerHTML=`<div class="grab"></div><div class="ok"><div class="ic">✓</div><h3>سفارش شما ثبت شد</h3><p>برای هماهنگی ارسال تماس می‌گیریم.</p><small>این یک نمونه نمایشی است؛ اطلاعاتی ذخیره نمی‌شود.</small></div><button class="buy" onclick="closeS()">باشه</button>`};
+}
+function closeS(){ov.classList.remove('open');document.body.style.overflow=''}
+ov.onclick=e=>{if(e.target===ov)closeS()};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.f)});
+render('all');
+</script>
+</body>
+</html>
